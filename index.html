@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EU2KVlf+r5xJNIg28SqzF+jfTuOyZFuygWQkhTxFKQ8='; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self' data:"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plane Crazy Workbench | WKC.DEV</title><meta name="description" content="Ferramenta de medição e planejamento de construções 3D para Plane Crazy. Processamento local."><meta name="theme-color" content="#0a0a0a"><link rel="canonical" href="https://workbench.wkcdev.dev/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23181818%22%2F%3E%3Cpath%20d%3D%22M32%208%2053%2020v24L32%2056%2011%2044V20Z%20M11%2020l21%2012%2021-12%20M32%2032v24%22%20fill%3D%22none%22%20stroke%3D%22%23F2F1ED%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%208v24l21%2012%22%20fill%3D%22none%22%20stroke%3D%22%23E53935%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23E53935%22%2F%3E%3C%2Fsvg%3E"><style>
+<!doctype html><html lang="pt-BR"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tGTWxxmShqTPm1FSO51w6ABNt7YknC6UbV7OQvReouY='; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self' data:"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plane Crazy Workbench | WKC.DEV</title><meta name="description" content="Ferramenta de medição e planejamento de construções 3D para Plane Crazy. Processamento local."><meta name="theme-color" content="#0a0a0a"><link rel="canonical" href="https://workbench.wkcdev.dev/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23181818%22%2F%3E%3Cpath%20d%3D%22M32%208%2053%2020v24L32%2056%2011%2044V20Z%20M11%2020l21%2012%2021-12%20M32%2032v24%22%20fill%3D%22none%22%20stroke%3D%22%23F2F1ED%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%208v24l21%2012%22%20fill%3D%22none%22%20stroke%3D%22%23E53935%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23E53935%22%2F%3E%3C%2Fsvg%3E"><style>
 :root{color-scheme:dark;--bg:#101418;--panel:#191f25;--line:#303c46;--ink:#e8edf1;--muted:#9baab6;--accent:#a6d9e6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:22px;letter-spacing:-.6px;margin:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 8px;color:var(--accent)}p{line-height:1.5;margin:7px 0}small,.muted{color:var(--muted);font-size:12px}a{color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:14px;padding:14px;max-width:1900px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}.viewerpanel{position:sticky;top:10px;align-self:start}.viewer{height:clamp(370px,64vh,900px);position:relative;overflow:hidden;background:#0c1116;border:1px solid var(--line);border-radius:7px}canvas#view,canvas#overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#overlay{pointer-events:none}.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}button,input,select{font:inherit;color:var(--ink);background:#242d35;border:1px solid #42515e;border-radius:5px;padding:8px}button{cursor:pointer}button:hover,button.active{background:#38505c}button.primary{background:#b6dfe9;color:#14232b;font-weight:700}input[type=number],input[type=text],select{width:100%;min-width:0}input[type=range]{width:100%;padding:0;accent-color:#a6d9e6}input[type=checkbox]{accent-color:#a6d9e6}label{font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}.stack{display:grid;gap:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.metric{padding:9px;background:#11171d;border:1px solid var(--line);border-radius:5px}.metric b{display:block;font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}td input{padding:4px;font-size:12px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}#section{width:100%;height:230px;background:#10161b;border-radius:6px;display:block}.status{border-left:3px solid var(--accent);padding:8px 10px;background:#121920;color:#c8dce2;font-size:12px}.warn{color:#e7c28c}.scroll{max-height:280px;overflow:auto}.foot{padding:16px 24px;border-top:1px solid var(--line)}@media(max-width:900px){.layout{grid-template-columns:1fr}.viewerpanel{position:static}.viewer{height:55vh}} #section{height:310px}#profilePlot{width:100%;height:195px;display:block;background:#10161b;border-radius:6px;cursor:crosshair}.profileScroll{max-height:340px;overflow:auto}.profileScroll table{min-width:690px}.profileScroll th{position:sticky;top:0;background:#242d35;z-index:1}.profileScroll tr[data-x]{cursor:pointer}.profileScroll tr[data-x]:hover,.profileScroll tr.selected{background:#344650}.profileScroll tr.selected td:first-child{color:#ef766b;font-weight:700}.subtle{padding:7px 0}.gridkey{display:flex;flex-wrap:wrap;gap:12px;margin:7px 0;font-size:11px;color:var(--muted)}.keyline{display:inline-block;width:15px;border-top:2px solid;vertical-align:middle;margin-right:4px}.gridconfig{display:inline-flex;align-items:center;gap:5px}.gridconfig select{width:auto;padding:5px} .profileScroll td{white-space:nowrap}.orientationControls{margin:7px 0}.orientationControls button{padding:6px 10px;font-size:12px}#orientationPanel{padding:7px 0 9px;margin-bottom:8px}#orientationInfo{display:block}.emptyModel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;background:#0c1116}.emptyModel[hidden]{display:none}.emptyIcon{font-size:36px;line-height:1;color:var(--accent);border:1px dashed #59737d;border-radius:14px;width:68px;height:68px;display:grid;place-items:center;margin-bottom:10px}.emptyModel h2,.emptyModel p{margin:0}.emptyModel p{max-width:360px;color:var(--muted)}.emptyModel button{margin:6px 0}button:disabled,input:disabled,select:disabled{opacity:.42;cursor:not-allowed}
 :root{--bg:#0a0a0a;--panel:#111110;--line:#2c2c2a;--ink:#f2f1ed;--muted:#aaa9a3;--accent:#e33b30;--control:#181817;--control-border:#42413d;--soft:#151514;--hover:#292825;--status:#151514;--status-ink:#d6d4cc;--primary:#e33b30;--primary-ink:#0a0a0a;--canvas:#0a0a0a;--mono:"Space Mono",ui-monospace,monospace;--sans:"DM Sans",system-ui,sans-serif}
 html[data-theme=light]{color-scheme:light;--bg:#f3f2ed;--panel:#eae8e1;--line:#87847c;--ink:#141414;--muted:#3b3a35;--accent:#a52d25;--control:#f3f2ed;--control-border:#87847c;--soft:#f3f2ed;--hover:#dedbd1;--status:#f3f2ed;--status-ink:#373a35;--primary:#a52d25;--primary-ink:#fff}
@@ -93,7 +93,7 @@ html{scrollbar-gutter:stable}
 .project-editor-header p{margin:4px 0 0;overflow-wrap:anywhere}
 .project-editor-fields{display:grid;gap:12px}
 .project-editor-fields label{display:grid;gap:6px}
-.project-editor-fields textarea{width:100%;min-height:84px;resize:vertical;padding:8px;border:1px solid var(--control-border);border-radius:3px;background:var(--control);color:var(--ink);font:inherit}
+.project-editor-fields textarea{width:100%;min-height:84px;resize:none;overflow:hidden;padding:8px;border:1px solid var(--control-border);border-radius:3px;background:var(--control);color:var(--ink);font:inherit}
 .project-editor-fields input,.project-editor-fields textarea{font-size:14px}
 .project-editor-fields textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .project-editor-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -150,6 +150,16 @@ html{scrollbar-gutter:stable}
  </section>
 </section>
 <section aria-labelledby="nav-settings" class="wb-page" hidden="" id="page-settings"><div class="page-heading"><h2>Configurações</h2><p class="muted">Preferências globais e escala da construção atual.</p></div><section class="panel" id="securityPanel" style="margin-bottom:12px"><h2>Privacidade e armazenamento</h2><p>Modelos, projetos e cálculos são processados no dispositivo. Não utilizamos telemetria própria. A hospedagem recebe os metadados normais das requisições HTTP. Os dados locais não são criptografados pelo Workbench.</p><p class="muted">Os valores abaixo estimam os dados da aplicação, não o tamanho físico do cache do navegador. Arquivos exportados não são removidos por estas opções.</p><div class="metrics" id="secStorageMetrics"></div><div class="status" id="secStorageStatus" role="status"></div><div class="fields"><div><label for="secRetention">Retenção dos históricos</label><select id="secRetention"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></div><div><label><input type="checkbox" id="secTemporary"> Sessão temporária (sem gravar construções e históricos)</label><small style="display:block">As preferências continuam salvas. Os projetos existentes não são apagados. Desativar a recuperação automática em Projetos exclui a cópia de recuperação.</small></div></div><div class="toolbar"><button id="secRefresh">Atualizar armazenamento</button><button id="secClearHistory">Limpar históricos</button><button id="secClearRecovery">Excluir recuperação</button><button id="secManageProjects">Gerenciar projetos locais</button><button id="secExportReport">Exportar relatório de armazenamento</button><button id="secClearAll">Excluir todos os dados locais do Workbench</button></div><details><summary>Limites e proteção</summary><p>100 MiB por arquivo 3D; 200 MiB por conjunto; 256 MiB por projeto JSON; 1 milhão de triângulos; 512 grupos; texturas PNG, JPEG e WebP até 4096 × 4096, com orçamento agregado; biblioteca de até 250 MiB estimados. Projetos salvos manualmente não expiram.</p><p>O navegador pode impor limites menores e remover dados locais. Exporte projetos importantes. A exclusão local não equivale a apagamento forense. A versão offline e arquivos exportados permanecem no disco até serem removidos pelo usuário.</p></details></section>
+<section class="panel" id="projectFolderSettings" aria-labelledby="projectFolderHeading" style="margin-bottom:12px">
+ <h2 id="projectFolderHeading">Pasta dos projetos</h2>
+ <p class="muted">Ao salvar ou atualizar um projeto, uma cópia JSON com dados, geometria e texturas é gravada nesta pasta.</p>
+ <div class="toolbar">
+  <button type="button" id="chooseProjectFolder" disabled>Escolher pasta</button>
+  <button type="button" id="reconnectProjectFolder" hidden>Reconectar pasta</button>
+  <button type="button" id="disconnectProjectFolder" hidden>Desvincular pasta</button>
+ </div>
+ <p class="status" id="projectFolderStatus" role="status"></p>
+</section>
 <div class="tool-grid"><section class="panel"><h2>Aparência e idioma</h2><div class="fields"><div><label for="settingsTheme">Tema</label><select id="settingsTheme"><option value="system">Sistema</option><option value="dark">Escuro</option><option value="light">Claro</option></select></div><div><label for="settingsLanguage">Idioma</label><select id="settingsLanguage"><option value="pt">Português (Brasil)</option><option value="en">English</option></select></div></div></section><section class="panel"><h2>Unidades e escala</h2><div class="fields"><div><label for="scalePreset">Preset</label><select id="scalePreset"><option value="0.7">Roblox / Plane Crazy (0.70 m)</option><option value="0.75">WKC Custom (0.75 m)</option><option value="1">Métrico (1 m)</option><option value="custom">Personalizado</option></select></div><div><label for="settingsMpb">Metros por bloco</label><input id="settingsMpb" inputmode="decimal" type="text" value="0.70"/></div><div><label for="studsPerBlock">Studs por bloco</label><input id="studsPerBlock" inputmode="decimal" type="text" value="2.5"/></div></div><button id="saveScaleDefaults">Usar escala como padrão para novos projetos</button><p class="status" id="scaleStatus" role="status"></p><small>Referência Roblox: 1 stud = 0,28 m. A relação inicial de 2,5 studs por bloco é comunitária e ajustável.</small><p><a href="https://create.roblox.com/docs/physics/units" rel="noopener noreferrer" target="_blank">Roblox — Units</a></p></section><section class="panel"><h2>Sobre e créditos</h2><p>Plane Crazy Workbench · V4.2.0-beta.17 · WKC.DEV</p><p class="muted">Referência preliminar de Angle Locks e Compressor: namnam — edge matching angle/compressor calculator. Autoria e link original ainda precisam de confirmação.</p><p>Projeto independente, sem afiliação oficial com Roblox ou Plane Crazy.</p><a href="https://github.com/Wilson-Cecchi/Plane-Crazy-Workbench" rel="noopener noreferrer" target="_blank">GitHub ↗</a></section></div><section class="panel wb-extra" id="preferences"><h2>Preferências de exibição</h2><div class="fields"><div><label for="prefPrecision">Precisão decimal</label><select id="prefPrecision"><option value="2">2</option><option selected="" value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div><div><label for="prefUnit">Unidade preferida</label><select id="prefUnit"><option value="b">Blocos</option><option value="s">Studs</option><option value="m">Metros reais</option></select></div><div><label for="prefQuality">Resolução do visualizador</label><select id="prefQuality"><option value="1">Econômica</option><option selected="" value="2">Alta</option></select></div><div><label for="prefUI">Escala da interface</label><select id="prefUI"><option value="0.85">85%</option><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option></select></div></div><div class="toolbar"><button id="resetPrefs">Restaurar todas as preferências</button><a href="#projects">Gerenciar armazenamento local</a></div><div class="toolbar"><button id="exportPrefs">Exportar configurações JSON</button><label class="wb-pref-file">Importar configurações JSON <input accept=".json,application/json" id="importPrefs" type="file"/></label></div><div class="status" hidden="" id="prefsTransferStatus" role="status"></div><p class="muted">As configurações não incluem modelos, projetos ou históricos.</p><label><input id="restoreSession" type="checkbox"/> Restaurar automaticamente a última sessão disponível</label><p class="muted">A restauração usa a recuperação local de projetos. Ative a recuperação automática em Projetos para manter uma cópia atualizada.</p></section></section></main><footer class="foot"><a href="https://wkcdev.dev/">WKC.DEV ↗</a><small hidden="" id="demoCredit">Projeto restaurado de uma versão anterior. Respeite a licença do modelo original.</small><p><small>Workbench universal V4.2.0-beta.17 · Processamento local. Importe somente modelos que você tem permissão de utilizar. Medidas dependem da fidelidade e da calibração da malha.</small></p></footer>
 <script id="data" type="application/json">{"meshes":[],"textures":{},"extent":[]}</script><script>
 'use strict';
@@ -287,6 +297,25 @@ function exportView(){if(!dims.length)return;draw();let c=document.createElement
 // Project extension preserves legacy V4 files; library and recovery use opt-in IndexedDB.
 var dirty=false,projectId=null,autosaveTimer=null,libraryPromise=null;
 let projectSession={revision:0},localSavePending=false,libraryRefreshVersion=0;
+const projectNotesInput=$('projectNotes');
+function fitProjectNotes(){
+ if(!projectNotesInput.clientWidth)return;
+ projectNotesInput.style.height='auto';
+ const borderHeight=projectNotesInput.offsetHeight-projectNotesInput.clientHeight;
+ // Leave room for rounding at fractional interface zoom.
+ projectNotesInput.style.height=`${projectNotesInput.scrollHeight+borderHeight+2}px`;
+}
+projectNotesInput.addEventListener('input',fitProjectNotes);
+if(typeof ResizeObserver!=='undefined'){
+ let lastNotesWidth;
+ const observer=new ResizeObserver(([entry])=>{
+  const width=entry.contentRect.width;
+  if(width===lastNotesWidth)return;
+  lastNotesWidth=width;
+  fitProjectNotes();
+ });
+ observer.observe(projectNotesInput);
+}else window.addEventListener('resize',fitProjectNotes);
 Object.assign(translations,{
  'Abrir':'Open',
  'Baixar JSON':'Download JSON',
@@ -303,12 +332,28 @@ Object.assign(translations,{
  'Atualização pendente na biblioteca':'Library update pending',
  'Sem modelo 3D':'No 3D model',
  'seções manuais':'manual sections',
+ 'Pasta dos projetos':'Project folder',
+ 'Ao salvar ou atualizar um projeto, uma cópia JSON com dados, geometria e texturas é gravada nesta pasta.':'Saving or updating a project writes a JSON copy with its data, geometry and textures to this folder.',
+ 'Escolher pasta':'Choose folder',
+ 'Trocar pasta':'Change folder',
+ 'Reconectar pasta':'Reconnect folder',
+ 'Desvincular pasta':'Disconnect folder',
+ 'Nenhuma pasta selecionada.':'No folder selected.',
+ 'Pasta selecionada':'Selected folder',
+ 'Permissão de gravação necessária.':'Write permission required.',
+ 'Seu navegador não oferece acesso a pastas. Use Exportar JSON em Projetos.':'Your browser does not support folder access. Use Export JSON in Projects.',
+ 'Não foi possível configurar a pasta.':'Could not configure the folder.',
+ 'Cópia salva na pasta selecionada.':'Copy saved to the selected folder.',
+ 'Projeto salvo no navegador. A cópia na pasta falhou.':'Project saved in the browser. The folder copy failed.',
+ 'Reconecte a pasta em Configurações e atualize o projeto.':'Reconnect the folder in Settings and update the project.',
+ 'A pasta mudou ou o salvamento local foi desativado.':'The folder changed or local saving was disabled.',
+ 'Feche as outras abas do Workbench para atualizar o armazenamento.':'Close other Workbench tabs to upgrade storage.',
  'Projeto atualizado.':'Project updated.',
  'JSON exportado.':'JSON exported.'
 });
 function projectFields(){return ['manualMode','manualStart','manualZoom','convertValue','convertUnit','convertTarget','triMode','triA','triB','triC',...'XYZ'.split('').flatMap(x=>['distA'+x,'distB'+x]),'wingSpan','wingRoot','wingTip','wingSweep','wingDihedral','wingTwist','wingThickness','wingSegments','intOW','intOH','intIW','intIH','intY','intZ','intN','intR','intLength','intShape','nozW1','nozH1','nozW2','nozH2','nozL','nozY','nozZ','nozN','nozR','polygonMode','diam','faces','dx','dy','planStart','planEnd','projectTitle','projectNotes','snapMode']}
 function extraProjectData(){return {schemaRevision:2,projectTitle:$('projectTitle').value,notes:$('projectNotes').value,analysis:meshes.map(m=>m.analyze!==false),extraSettings:Object.fromEntries(projectFields().map(id=>[id,paramValue($(id))])),extraFlags:Object.fromEntries(['manualGrid','manualDims','intDivider','wireframe'].map(id=>[id,paramChecked($(id))]))}}
-function applyExtraProjectData(p){$('projectTitle').value=p.projectTitle||'';$('projectNotes').value=p.notes||'';for(let id of projectFields()){const e=$(id);if(p.extraSettings?.[id]!=null)setParam(e,p.extraSettings[id]);else if(id!=='projectTitle'&&id!=='projectNotes'){if(e instanceof HTMLSelectElement)setParam(e,([...e.options].find(o=>o.defaultSelected)||e.options[0]).value);else setParam(e,e.defaultValue)}}for(let id of ['manualGrid','manualDims','intDivider','wireframe'])setParamChecked($(id),p.extraFlags?.[id]!=null?!!p.extraFlags[id]:$(id).defaultChecked);meshes.forEach((m,i)=>{m.analyze=p.analysis?.[i]??m.visible;if(sourceMeshes[i])sourceMeshes[i].analyze=m.analyze});renderParts();if(dims.length){section();rebuildProfile();draw()}renderAllAdvanced()}
+function applyExtraProjectData(p){$('projectTitle').value=p.projectTitle||'';$('projectNotes').value=p.notes||'';for(let id of projectFields()){const e=$(id);if(p.extraSettings?.[id]!=null)setParam(e,p.extraSettings[id]);else if(id!=='projectTitle'&&id!=='projectNotes'){if(e instanceof HTMLSelectElement)setParam(e,([...e.options].find(o=>o.defaultSelected)||e.options[0]).value);else setParam(e,e.defaultValue)}}fitProjectNotes();for(let id of ['manualGrid','manualDims','intDivider','wireframe'])setParamChecked($(id),p.extraFlags?.[id]!=null?!!p.extraFlags[id]:$(id).defaultChecked);meshes.forEach((m,i)=>{m.analyze=p.analysis?.[i]??m.visible;if(sourceMeshes[i])sourceMeshes[i].analyze=m.analyze});renderParts();if(dims.length){section();rebuildProfile();draw()}renderAllAdvanced()}
 function syncProjectEditor(){
  const button=$('storeProject'),status=$('projectDirty');
  const inLibrary=projectId!==null;
@@ -341,18 +386,27 @@ function openDB(){
  if(libraryPromise)return libraryPromise;
  const pending=new Promise((resolve,reject)=>{
   if(!window.indexedDB){reject(Error('IndexedDB unavailable'));return;}
-  const request=indexedDB.open('pcwb-library',2);
-  request.onupgradeneeded=()=>{
+  const request=indexedDB.open('pcwb-library',3);
+  let blocked=false;
+  request.onblocked=()=>{
+   blocked=true;
+   reject(Error(translate('Feche as outras abas do Workbench para atualizar o armazenamento.')));
+  };
+  request.onupgradeneeded=e=>{
    const db=request.result;
-   const store=db.objectStoreNames.contains('projects')?request.transaction.objectStore('projects'):db.createObjectStore('projects',{keyPath:'id'});
-   const meta=db.createObjectStore('metadata',{keyPath:'id'});
-   store.openCursor().onsuccess=e=>{
-    const cursor=e.target.result;
-    if(cursor){meta.put(secMeta(cursor.value));cursor.continue();}
-   };
+   if(e.oldVersion<2){
+    const store=db.objectStoreNames.contains('projects')?request.transaction.objectStore('projects'):db.createObjectStore('projects',{keyPath:'id'});
+    const meta=db.createObjectStore('metadata',{keyPath:'id'});
+    store.openCursor().onsuccess=e=>{
+     const cursor=e.target.result;
+     if(cursor){meta.put(secMeta(cursor.value));cursor.continue();}
+    };
+   }
+   db.createObjectStore('preferences');
   };
   request.onsuccess=()=>{
    const db=request.result;
+   if(blocked){db.close();return;}
    db.onclose=release;
    db.onversionchange=()=>{release();db.close();};
    resolve(db);
@@ -364,8 +418,75 @@ function openDB(){
  pending.catch(release);
  return pending;
 }
-async function dbAction(mode,fn){let db=await openDB();return new Promise((resolve,reject)=>{let tx=db.transaction('projects',mode),request=fn(tx.objectStore('projects'));tx.oncomplete=()=>resolve(request.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Aborted'))})}
+async function dbAction(mode,fn,store='projects'){let db=await openDB();return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),request=fn(tx.objectStore(store));tx.oncomplete=()=>resolve(request.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Aborted'))})}
 const dbWrite=secDBWrite,dbGet=id=>dbAction('readonly',s=>s.get(id)),dbDelete=secDBDelete;
+
+// The directory handle is a browser preference. Project JSON remains portable.
+const projectFolderSupported=typeof window.showDirectoryPicker==='function';
+const projectFolderAccess={mode:'readwrite'};
+let projectFolder=null,projectFolderPermission='prompt',projectFolderBusy=false,projectFolderVersion=0;
+const readProjectFolder=()=>dbAction('readonly',store=>store.get('projectFolder'),'preferences');
+
+function renderProjectFolderSettings(error=''){
+ const choose=$('chooseProjectFolder');
+ const reconnect=$('reconnectProjectFolder');
+ const disconnect=$('disconnectProjectFolder');
+ const status=$('projectFolderStatus');
+ choose.textContent=translate(projectFolder?'Trocar pasta':'Escolher pasta');
+ choose.disabled=!projectFolderSupported||projectFolderBusy;
+ reconnect.hidden=!projectFolder||projectFolderPermission==='granted';
+ disconnect.hidden=!projectFolder;
+ reconnect.disabled=disconnect.disabled=projectFolderBusy;
+ if(error){status.textContent=translate('Não foi possível configurar a pasta.')+' '+error;return;}
+ if(!projectFolderSupported){status.textContent=translate('Seu navegador não oferece acesso a pastas. Use Exportar JSON em Projetos.');return;}
+ if(!projectFolder){status.textContent=translate('Nenhuma pasta selecionada.');return;}
+ status.textContent=translate('Pasta selecionada')+' · '+projectFolder.name;
+ if(projectFolderPermission!=='granted')status.textContent+=' · '+translate('Permissão de gravação necessária.');
+}
+async function configureProjectFolder(action){
+ if(!projectFolderSupported||projectFolderBusy||secClearing)return;
+ projectFolderBusy=true;
+ renderProjectFolderSettings();
+ let error='';
+ try{await action();}
+ catch(e){if(e.name!=='AbortError')error=e.message;}
+ finally{projectFolderBusy=false;renderProjectFolderSettings(error);}
+}
+async function refreshProjectFolderSettings(){
+ await configureProjectFolder(async()=>{
+  projectFolder=await readProjectFolder()||null;
+  projectFolderPermission=projectFolder?await projectFolder.queryPermission(projectFolderAccess):'prompt';
+ });
+}
+function projectFolderFileName(title,id,previous){
+ const suffix=`-${encodeURIComponent(String(id))}.json`;
+ if(typeof previous==='string'&&/^workbench-[a-z0-9._%\-]+\.json$/i.test(previous)&&previous.endsWith(suffix))return previous;
+ const slug=title.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,64)||'project';
+ return `workbench-${slug}${suffix}`;
+}
+async function copyProjectToFolder(record){
+ if(!projectFolderSupported||secTemporary||secClearing)return false;
+ const version=projectFolderVersion;
+ const folder=await readProjectFolder();
+ if(!folder)return false;
+ const checkFolder=()=>secAssert(version===projectFolderVersion&&!secTemporary&&!secClearing,translate('A pasta mudou ou o salvamento local foi desativado.'));
+ const permission=await folder.queryPermission(projectFolderAccess);
+ secAssert(permission==='granted',translate('Reconecte a pasta em Configurações e atualize o projeto.'));
+ checkFolder();
+ const handle=await folder.getFileHandle(record.folderFile,{create:true});
+ const writer=await handle.createWritable();
+ try{
+  checkFolder();
+  await writer.write(JSON.stringify(record.project));
+  checkFolder();
+  await writer.close();
+ }catch(e){
+  await writer.abort().catch(()=>{});
+  throw e;
+ }
+ return true;
+}
+
 function projectLibraryMessage(root,message){
  const note=document.createElement('p');
  note.className='project-library-empty';
@@ -375,7 +496,7 @@ function projectLibraryMessage(root,message){
 async function readLocalProject(id){
  const record=await dbGet(id);
  secAssert(record,translate('Projeto local não encontrado.'));
- return record.project;
+ return record;
 }
 function projectCard(record,recent){
  const title=record.title||translate('Sem título');
@@ -422,11 +543,12 @@ function projectCard(record,recent){
  addAction('Abrir',async()=>{
   if(!confirmDiscard())return;
   const session=projectSession,revision=session.revision;
-  const project=await readLocalProject(record.id);
+  const {project,folderFile}=await readLocalProject(record.id);
   if(projectSession!==session||session.revision!==revision)return;
   loadProjectObject(project);
   if(project.projectTitle==null&&record.title&&!$('projectTitle').value)$('projectTitle').value=record.title;
   projectId=record.id;
+  projectSession.folderFile=folderFile;
   projectSession.savedRevision=projectSession.revision;
   syncProjectEditor();
   status.textContent='';
@@ -435,7 +557,7 @@ function projectCard(record,recent){
  }).className='primary';
  if(!recent){
   addAction('Baixar JSON',async()=>{
-   const project=await readLocalProject(record.id);
+   const {project}=await readLocalProject(record.id);
    const name=title.replace(/[^\p{L}\p{N}._ -]+/gu,'-').trim();
    exportProjectJson(project,`workbench-${name}.json`);
   });
@@ -472,7 +594,7 @@ async function refreshLibrary(){
   $('libraryStatus').textContent=e.message;
  }
 }
-function applyScaleDefaults(){try{let p=JSON.parse(localStorage.getItem('pcwb-scale-defaults')||'null');if(p&&p.m>=1e-9&&p.st>=1e-9&&p.m<=1e9&&p.st<=1e9&&Number.isFinite(p.m)&&Number.isFinite(p.st)){$('mpb').value=p.m;$('studsPerBlock').value=p.st;syncScale();return}}catch{}$('mpb').value=0.7;$('studsPerBlock').value=2.5;syncScale()} function newProject(){if(!confirmDiscard())return;secImportGeneration++;secImportCancel?.();if(profileWorker)profileWorker.terminate();profileWorker=null;profileSeq++;clearTimeout(autosaveTimer);clearLoadedModel();sourceMeshes=[];sourceTextures={};modelName=modelKey='';sourceKind='import';plan=[];history=[];manualPlanX=0;projectId=null;projectSession={revision:0};for(let id of [...projectFields(),'manualW','manualH','manualN','manualR','manualP','planFaces','realL','realW','realH','station','limit','sectionCenter']){let e=$(id);if(e instanceof HTMLSelectElement){let def=[...e.options].find(o=>o.defaultSelected);setParam(e,(def||e.options[0]).value)}else setParam(e,e.defaultValue)}for(let id of ['manualGrid','manualDims','intDivider','wireframe'])setParamChecked($(id),$(id).defaultChecked);$('projectTitle').value='';$('projectNotes').value='';applyScaleDefaults();$('profileInfo').textContent='Aguardando modelo 3D.';$('sectionScale').textContent='Aguardando modelo 3D.';$('importStatus').textContent='Importe um modelo ou abra um projeto JSON para começar.';renderHistory();renderPlan();renderManual();renderConverter();renderAllAdvanced();updateProjectSummary();markSaved();$('projectStatus').textContent=translate('Novo projeto criado.')}
+function applyScaleDefaults(){try{let p=JSON.parse(localStorage.getItem('pcwb-scale-defaults')||'null');if(p&&p.m>=1e-9&&p.st>=1e-9&&p.m<=1e9&&p.st<=1e9&&Number.isFinite(p.m)&&Number.isFinite(p.st)){$('mpb').value=p.m;$('studsPerBlock').value=p.st;syncScale();return}}catch{}$('mpb').value=0.7;$('studsPerBlock').value=2.5;syncScale()} function newProject(){if(!confirmDiscard())return;secImportGeneration++;secImportCancel?.();if(profileWorker)profileWorker.terminate();profileWorker=null;profileSeq++;clearTimeout(autosaveTimer);clearLoadedModel();sourceMeshes=[];sourceTextures={};modelName=modelKey='';sourceKind='import';plan=[];history=[];manualPlanX=0;projectId=null;projectSession={revision:0};for(let id of [...projectFields(),'manualW','manualH','manualN','manualR','manualP','planFaces','realL','realW','realH','station','limit','sectionCenter']){let e=$(id);if(e instanceof HTMLSelectElement){let def=[...e.options].find(o=>o.defaultSelected);setParam(e,(def||e.options[0]).value)}else setParam(e,e.defaultValue)}for(let id of ['manualGrid','manualDims','intDivider','wireframe'])setParamChecked($(id),$(id).defaultChecked);$('projectTitle').value='';$('projectNotes').value='';fitProjectNotes();applyScaleDefaults();$('profileInfo').textContent='Aguardando modelo 3D.';$('sectionScale').textContent='Aguardando modelo 3D.';$('importStatus').textContent='Importe um modelo ou abra um projeto JSON para começar.';renderHistory();renderPlan();renderManual();renderConverter();renderAllAdvanced();updateProjectSummary();markSaved();$('projectStatus').textContent=translate('Novo projeto criado.')}
 function refreshMetricUnits(){let u=$('prefUnit').value,m=u==='s'?studyStuds():u==='m'?(appliedMpb??numeric($('mpb'))):1;for(let [i,id] of ['dimL','dimW','dimH'].entries())$(id).textContent=fmt(dims[i]*m)+' '+({b:translate('Blocos'),s:'studs',m:'m'}[u])} function showGeometryTable(id,headers,rows){let t=$(id+'Table');if(!t)return;t.replaceChildren();let head=t.createTHead().insertRow();for(let h of headers){let cell=document.createElement('th');cell.textContent=translate(h);head.append(cell)}let body=t.createTBody();for(let row of rows.slice(0,200)){let tr=body.insertRow();for(let v of row){let td=tr.insertCell();td.textContent=typeof v==='number'?fmt(v):v}}if(rows.length>200){let tr=body.insertRow(),td=tr.insertCell();td.colSpan=headers.length;td.textContent='200 / '+rows.length+' · CSV'}} function renderAllAdvanced(){regular();triangle();distance();renderWing();renderIntake();renderNozzle();renderFuse();renderCalcHistory()}
 function applyPreferences(){let root=document.documentElement;root.style.zoom=$('prefUI').value;try{localStorage.setItem('pcwb-prefs-v2',JSON.stringify(Object.fromEntries(['prefPrecision','prefUnit','prefQuality','prefUI'].map(id=>[id,$(id).value]))))}catch{}if(dims.length){for(let [i,id] of ['dimL','dimW','dimH'].entries()){let unit=$('prefUnit').value,m=unit==='s'?studyStuds():unit==='m'?(appliedMpb??numeric($('mpb'))):1;$(id).textContent=fmt(dims[i]*m)+' '+({b:translate('Blocos'),s:'studs',m:'m'}[unit])}draw();renderSection();renderProfilePlot();showMeasure();renderHistory()}renderConverter();renderManual();renderPlan();renderAllAdvanced()}
 
@@ -679,7 +801,7 @@ const pageIds=['home','workspace','tools','mechanisms','projects','settings'];
 const toolIds=['scale','distance','triangle','section','polygon','fuselage','wing','intake','nozzle','history'];
 let activeTool='section';try{const v=localStorage.getItem('pcwb-last-tool');if(toolIds.includes(v))activeTool=v}catch{}
 function selectTool(id){if(!toolIds.includes(id))id=activeTool;activeTool=id;for(const k of toolIds){$('tool-'+k).hidden=k!==id;const a=document.querySelector('[data-tool="'+k+'"]');if(k===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}try{localStorage.setItem('pcwb-last-tool',id)}catch{}}
-function routePage(){const raw=location.hash.slice(1),[id,sub]=raw.split('/'),next=['calculators','construction'].includes(id)?'tools':pageIds.includes(id)?id:'home';if(next==='tools')selectTool(id==='calculators'?'section':id==='construction'?'fuselage':toolIds.includes(sub)?sub:activeTool);for(const p of pageIds){$('page-'+p).hidden=p!==next;const a=$('nav-'+p);if(p===next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}window.scrollTo(0,0);requestAnimationFrame(()=>{if(next==='workspace'&&dims.length){draw();renderSection();renderProfilePlot()}if(next==='tools'){if(activeTool==='fuselage')plannerDraw();renderManual();renderConverter();renderAllAdvanced()}if(next==='projects')updateProjectSummary();if(next==='settings')syncScale()})}
+function routePage(){const raw=location.hash.slice(1),[id,sub]=raw.split('/'),next=['calculators','construction'].includes(id)?'tools':pageIds.includes(id)?id:'home';if(next==='tools')selectTool(id==='calculators'?'section':id==='construction'?'fuselage':toolIds.includes(sub)?sub:activeTool);for(const p of pageIds){$('page-'+p).hidden=p!==next;const a=$('nav-'+p);if(p===next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}window.scrollTo(0,0);requestAnimationFrame(()=>{if(next==='workspace'&&dims.length){draw();renderSection();renderProfilePlot()}if(next==='tools'){if(activeTool==='fuselage')plannerDraw();renderManual();renderConverter();renderAllAdvanced()}if(next==='projects'){fitProjectNotes();updateProjectSummary();}if(next==='settings')syncScale()})}
 
 window.addEventListener('hashchange',routePage);
 // Scale is shared by Workspace and Settings; legacy projects preserve their saved mpb.
@@ -772,7 +894,7 @@ const viewer=document.querySelector('.viewer');viewer.addEventListener('dragover
 // Draw a world-axis orientation glyph in the overlay; colors are independent of theme.
 const baseDraw=draw;draw=function(){baseDraw();if(!dims.length||!canvas.clientWidth)return;let v=viewport(),x=v.w-38,y=42;ctx.save();ctx.font='11px sans-serif';ctx.lineWidth=2;for(let [axis,col,p] of [['X','#e53935',[1,0,0]],['Y','#43a047',[0,1,0]],['Z','#42a5f5',[0,0,1]]]){let X=x+25*dot(p,v.r),Y=y-25*dot(p,v.u);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();ctx.fillText(axis,X+3,Y-3)}ctx.restore()};
 const oldCal=calibrate;calibrate=function(opts){const ok=oldCal(opts);if(dims.length){let u=$('prefUnit').value,m=u==='s'?studyStuds():u==='m'?(appliedMpb??numeric($('mpb'))):1;for(let [i,id] of ['dimL','dimW','dimH'].entries())$(id).textContent=fmt(dims[i]*m)+' '+({b:translate('Blocos'),s:'studs',m:'m'}[u])}return ok};
-const oldLanguage=changeLanguage;changeLanguage=function(next){oldLanguage(next);renderAllAdvanced();applyPreferences();refreshLibrary();syncProjectEditor()};
+const oldLanguage=changeLanguage;changeLanguage=function(next){oldLanguage(next);renderAllAdvanced();applyPreferences();refreshLibrary();syncProjectEditor();renderProjectFolderSettings()};
 for(let id of ['prefPrecision','prefUnit','prefQuality','prefUI'])$(id).onchange=applyPreferences;try{let p=JSON.parse(localStorage.getItem('pcwb-prefs-v2')||'{}');for(let [id,val] of Object.entries(p))if(['prefPrecision','prefUnit','prefQuality','prefUI'].includes(id)&&[...$(id).options].some(o=>o.value===val))$(id).value=val}catch{}
 $('saveScaleDefaults').onclick=()=>{let m=numeric($('mpb')),st=studyStuds();if(!(m>0&&st>0))return;try{localStorage.setItem('pcwb-scale-defaults',JSON.stringify({m,st}));$('scaleStatus').textContent=translate('Escala padrão salva.')}catch(e){$('scaleStatus').textContent=translate('Falha no armazenamento local.')+' '+e.message}};applyScaleDefaults();$('resetPrefs').onclick=()=>{for(let [id,v] of Object.entries({prefPrecision:'3',prefUnit:'b',prefQuality:'2',prefUI:'1'}))$(id).value=v;try{localStorage.removeItem('pcwb-scale-defaults')}catch{}setTheme('dark');changeLanguage('pt');applyPreferences()};matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(theme==='system')setTheme('system')});
 $('newProject').onclick=newProject;
@@ -786,14 +908,23 @@ $('storeProject').onclick=async()=>{
  try{
   const id=existingId||(crypto.randomUUID?.()||String(Date.now()));
   const title=$('projectTitle').value.trim()||modelName||translate('Sem título');
-  await dbWrite({id,title,date:Date.now(),project:makeProject()});
+  const folderFile=projectFolderFileName(title,id,session.folderFile);
+  const record={id,title,date:Date.now(),project:makeProject(),folderFile};
+  await dbWrite(record);
   if(projectSession===session){
    projectId=id;
+   session.folderFile=folderFile;
    session.savedRevision=revision;
    if(session.revision===revision){
     markSaved();
     $('projectStatus').textContent=translate(existingId?'Projeto atualizado.':'Projeto salvo localmente.');
    }
+  }
+  try{
+   const copied=await copyProjectToFolder(record);
+   if(copied&&projectSession===session&&session.revision===revision)$('projectStatus').textContent+=' '+translate('Cópia salva na pasta selecionada.');
+  }catch(e){
+   if(projectSession===session)$('projectStatus').textContent=translate('Projeto salvo no navegador. A cópia na pasta falhou.')+' '+e.message;
   }
   await refreshLibrary();
  }catch(e){
@@ -943,10 +1074,30 @@ $('secRefresh').onclick=secRefresh;$('secManageProjects').onclick=()=>location.h
 $('secClearHistory').onclick=()=>{if(!confirm(t('Excluir todos os históricos locais?')))return;try{for(let k of Object.keys(localStorage))if(k.startsWith('pcwb4:')||k==='pcwb-calc-history')localStorage.removeItem(k)}catch{}history=[];calcRecords=[];renderHistory();renderCalcHistory();secRefresh()};
 $('secClearRecovery').onclick=async()=>{if(!confirm(t('Excluir a recuperação automática?')))return;secStopRecovery();try{await dbDelete('__recovery');refreshLibrary();secRefresh()}catch(e){$('secStorageStatus').textContent=e.message}};
 const secAutoPrevious=$('autoProject').onchange;$('autoProject').onchange=()=>{secAutoPrevious();if(!$('autoProject').checked){clearTimeout(autosaveTimer);clearTimeout(wbCameraTimer);dbDelete('__recovery').then(()=>{refreshLibrary();secRefresh()}).catch(()=>{})}};
-$('secClearAll').onclick=async()=>{if(!confirm(t('Excluir todos os projetos, preferências e históricos locais? Exporte seus projetos primeiro.')))return;secClearing=true;secStopRecovery();secImportCancel?.();if(profileWorker)profileWorker.terminate();try{let db=await openDB();await new Promise((resolve,reject)=>{let tx=db.transaction(['projects','metadata'],'readwrite');tx.objectStore('projects').clear();tx.objectStore('metadata').clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Aborted'))});for(const k of Object.keys(localStorage))if(k.startsWith('pcwb'))localStorage.removeItem(k);dirty=false;location.reload()}catch(e){secClearing=false;$('secStorageStatus').textContent=t('Não foi possível excluir todos os dados.')+' '+e.message}};
+$('secClearAll').onclick=async()=>{if(!confirm(t('Excluir todos os projetos, preferências e históricos locais? Exporte seus projetos primeiro.')))return;secClearing=true;secStopRecovery();secImportCancel?.();if(profileWorker)profileWorker.terminate();try{let db=await openDB();await new Promise((resolve,reject)=>{let tx=db.transaction(['projects','metadata','preferences'],'readwrite');for(const store of ['projects','metadata','preferences'])tx.objectStore(store).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Aborted'))});for(const k of Object.keys(localStorage))if(k.startsWith('pcwb'))localStorage.removeItem(k);dirty=false;location.reload()}catch(e){secClearing=false;$('secStorageStatus').textContent=t('Não foi possível excluir todos os dados.')+' '+e.message}};
 // When invalid values occur, update the UI rather than silently export stale results.
 for(const e of document.querySelectorAll('input[data-decimal]')){e.maxLength=40;e.addEventListener('input',()=>{let valid=decimalCanonical(e.value)!==null;e.setAttribute('aria-invalid',String(!valid))})}
-$('settingsLanguage').addEventListener('change',()=>secRefresh());$('langPT').addEventListener('click',()=>secRefresh());$('langEN').addEventListener('click',()=>secRefresh());window.addEventListener('hashchange',()=>{if(location.hash==='#settings')secRefresh()});secRefresh();
+$('settingsLanguage').addEventListener('change',()=>secRefresh());$('langPT').addEventListener('click',()=>secRefresh());$('langEN').addEventListener('click',()=>secRefresh());window.addEventListener('hashchange',()=>{if(location.hash==='#settings'){secRefresh();refreshProjectFolderSettings();}});secRefresh();
+
+$('chooseProjectFolder').onclick=()=>configureProjectFolder(async()=>{
+ const selected=await window.showDirectoryPicker(projectFolderAccess);
+ if(secClearing)return;
+ await dbAction('readwrite',store=>store.put(selected,'projectFolder'),'preferences');
+ projectFolderVersion++;
+ projectFolder=selected;
+ projectFolderPermission=await selected.queryPermission(projectFolderAccess);
+});
+$('reconnectProjectFolder').onclick=()=>configureProjectFolder(async()=>{
+ projectFolderPermission=await projectFolder.requestPermission(projectFolderAccess);
+});
+$('disconnectProjectFolder').onclick=()=>configureProjectFolder(async()=>{
+ await dbAction('readwrite',store=>store.delete('projectFolder'),'preferences');
+ projectFolderVersion++;
+ projectFolder=null;
+ projectFolderPermission='prompt';
+});
+renderProjectFolderSettings();
+refreshProjectFolderSettings();
 
 // Beta.8: explicit Apply for tool parameters, preserving the last valid calculation.
 Object.assign(translations,{
