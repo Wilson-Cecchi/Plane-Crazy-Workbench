@@ -4,12 +4,12 @@ A browser-based toolkit for planning, measuring and building precise structures 
 
 **[Open Workbench](https://workbench.wkcdev.dev/)** · [WKC.DEV](https://wkcdev.dev/) · [Português (Brasil)](#português-brasil)
 
-![Version](https://img.shields.io/badge/version-4.2.0--beta.16-E53935)
+![Version](https://img.shields.io/badge/version-4.2.0--beta.17-E53935)
 ![Platform](https://img.shields.io/badge/platform-Web-181818)
 ![Processing](https://img.shields.io/badge/processing-local-181818)
 ![Status](https://img.shields.io/badge/status-beta%20pre--release-929292)
 
-> **Development version — 4.2.0-beta.16.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
+> **Development version — 4.2.0-beta.17.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
 
 ## Overview
 
@@ -27,6 +27,8 @@ The application is free to use, requires no account and processes construction d
 | Mechanisms | Reserved for future research and in-game physics validation. |
 | Projects | Save, open and manage construction projects locally. |
 | Settings | Language, appearance, scale, display preferences, privacy and storage management. |
+
+In **Projects**, use **Save project** to add a project to the local library. For an open library project, **Update project** saves to the same card. The library sits below the editor and lets you download a project's saved JSON directly from its card.
 
 ### Workspace
 
@@ -234,7 +236,7 @@ Only import models you have permission to use. Model assets retain their respect
 
 O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, converter escalas e planejar construções no Plane Crazy (Roblox). A aplicação é gratuita, não exige conta e processa os dados de construção localmente no navegador.
 
-**Acesse:** [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) · **Versão documentada:** `4.2.0-beta.16` (pré-lançamento).
+**Acesse:** [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) · **Versão documentada:** `4.2.0-beta.17` (pré-lançamento).
 
 ### Áreas da aplicação
 
@@ -246,6 +248,8 @@ O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, convert
 | Mecanismos | Em desenvolvimento; depende de pesquisa e testes de física dentro do jogo. |
 | Projetos | Exportação e importação JSON, biblioteca local e recuperação opcional. |
 | Configurações | Idioma, tema, unidades, escala, precisão, privacidade e armazenamento. |
+
+Em **Projetos**, use **Salvar projeto** para adicionar à biblioteca local. Ao abrir um projeto da biblioteca, **Atualizar projeto** grava no mesmo card. A biblioteca fica abaixo do editor e permite baixar o JSON salvo de cada projeto pelo próprio card.
 
 ### Como utilizar
 
