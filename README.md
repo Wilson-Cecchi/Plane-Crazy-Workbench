@@ -153,12 +153,10 @@ The Workbench is a local-processing application. Its HTML does not intentionally
 | --- | --- |
 | RAM / GPU memory | Current models, textures and calculations. |
 | LocalStorage | Preferences, UI state and measurement/calculation histories. |
-| IndexedDB | Saved projects, library metadata, the selected folder and optional session recovery. |
+| IndexedDB | Saved projects, library metadata and optional session recovery. |
 | Local files | Exported projects, settings, CSV data, blueprints and offline HTML. |
 
 Settings include storage estimates, history retention (7, 30 or 90 days), a temporary session mode, history/recovery cleanup and deletion of application-managed local data. The default history retention is 30 days; manually saved projects do not expire automatically. Exported files are not deleted by these controls.
-
-In a browser with folder access, use **Settings → Project folder** to choose a destination. Each **Save project** or **Update project** also writes a JSON copy containing the project data, imported geometry and textures. Open the copy with **Import JSON**. If the browser asks for write permission again, use **Reconnect folder** in Settings.
 
 Local data is **not encrypted by the Workbench**. Browser profiles, private browsing, storage quotas and eviction policies affect persistence. Deleting data in the application is not forensic erasure. Keep independent JSON backups of important projects.
 
@@ -189,7 +187,7 @@ Aggregate texture limits and browser memory restrictions also apply. These limit
 - Wing geometry is theoretical and does not generate a full airfoil. Air intake dividers are visual references; the intake tool does not yet generate a complete longitudinal 3D duct.
 - Angle Locks and Compressor results are ideal geometry, not experimentally validated in-game part settings. No aerodynamic, engine or mechanism physics simulation is provided.
 - Full cross-browser, offline, GPU, IndexedDB, large-model and security stress testing is still pending.
-- Direct URL imports are not implemented in this release. Selecting a storage folder requires a browser with the File System Access API. **Export JSON** is available for manual downloads.
+- Direct URL imports are not implemented in this release.
 
 ## Development and versioning
 
@@ -252,8 +250,6 @@ O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, convert
 | Configurações | Idioma, tema, unidades, escala, precisão, privacidade e armazenamento. |
 
 Em **Projetos**, use **Salvar projeto** para adicionar à biblioteca local. Ao abrir um projeto da biblioteca, **Atualizar projeto** grava no mesmo card. A biblioteca fica abaixo do editor e permite baixar o JSON salvo de cada projeto pelo próprio card.
-
-Em um navegador compatível, escolha o destino em **Configurações → Pasta dos projetos**. Ao salvar ou atualizar, o Workbench grava uma cópia JSON nessa pasta com os dados, a geometria e as texturas. Use **Importar JSON** para reabrir o arquivo ou **Reconectar pasta** se o navegador pedir a permissão de gravação novamente.
 
 ### Como utilizar
 
