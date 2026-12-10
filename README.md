@@ -1,33 +1,260 @@
 # Plane Crazy Workbench
 
-Ferramenta web gratuita para medir modelos 3D e planejar construções no Plane Crazy, do Roblox. Use a malha como referência ou informe as dimensões diretamente nas calculadoras. A interface está disponível em português e inglês.
+A browser-based toolkit for planning, measuring and building precise structures in **Plane Crazy (Roblox)**.
 
-**Versão deste repositório:** `V4.2.0-beta.14`
+**[Open Workbench](https://workbench.wkcdev.dev/)** · [WKC.DEV](https://wkcdev.dev/) · [Português (Brasil)](#português-brasil)
 
-[Abrir o Workbench](https://workbench.wkcdev.dev/)
+![Version](https://img.shields.io/badge/version-4.2.0--beta.14-E53935)
+![Platform](https://img.shields.io/badge/platform-Web-181818)
+![Processing](https://img.shields.io/badge/processing-local-181818)
+![Status](https://img.shields.io/badge/status-public%20beta-929292)
 
-## Primeiros passos
+> **Development version — 4.2.0-beta.14.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
 
-1. Abra a **Área de trabalho** e importe um modelo `.glb`, `.gltf`, `.obj` ou `.stl`. Se o modelo tiver arquivos auxiliares, como `.bin`, `.mtl` ou texturas, selecione-os junto com ele.
-2. Oriente a malha e calibre a escala com uma dimensão conhecida. Use a **Régua 3D**, o **Corte transversal** ou o **Perfil longitudinal** para consultar dimensões em blocos.
-3. Abra **Ferramentas** para calcular a geometria a partir das medidas. A **Seção transversal manual** também funciona sem um modelo. Nas calculadoras com o botão **Aplicar**, clique nele para atualizar os resultados e as exportações.
-4. Em **Projetos**, salve um arquivo JSON para retomar o trabalho ou guarde o projeto na biblioteca local do navegador.
+## Overview
 
-## Recursos
+Plane Crazy Workbench helps builders convert real-world measurements into in-game dimensions, inspect 3D reference models and calculate the geometry required to build aircraft, vehicles and other structures.
 
-- Conversão entre blocos, studs e metros virtuais, cálculos de distância e triângulos, e ferramentas para ângulos e polígonos.
-- Planejamento de seções, fuselagens, asas, entradas de ar e bocais com prévias interativas nas ferramentas de construção.
-- Exportação de medidas e tabelas em CSV e de desenhos técnicos em SVG nas ferramentas compatíveis.
-- Configurações de idioma, tema, escala, retenção de histórico e armazenamento local. A área **Mecanismos** está em desenvolvimento.
+The application is free to use, requires no account and processes construction data locally in the browser. It is designed primarily for desktop and laptop computers.
 
-## Uso offline e desenvolvimento local
+## Features
 
-Selecione **Baixar versão offline** na barra superior do Workbench ou salve o arquivo [index.html](./index.html) deste repositório. Depois, abra o HTML no navegador. O visualizador 3D requer suporte a WebGL 2.
+| Page | Description |
+| --- | --- |
+| Home | Quick start, navigation and recent projects. |
+| Workspace | Import, orient, calibrate and measure 3D reference models. |
+| Tools | Independent calculators and parametric construction tools. |
+| Mechanisms | Reserved for future research and in-game physics validation. |
+| Projects | Save, open and manage construction projects locally. |
+| Settings | Language, appearance, scale, display preferences, privacy and storage management. |
 
-O aplicativo reúne HTML, CSS e JavaScript em um único arquivo. Para testar a partir de um clone, execute `python3 -m http.server 8000` na raiz do repositório e abra `http://localhost:8000`. A importação de modelos e os cálculos são processados no navegador.
+### Workspace
 
-## Créditos
+- Import local GLB, glTF, OBJ and STL models, including drag and drop.
+- WebGL 2 rendering with a software-rendered fallback.
+- Orthographic views, orbit camera, pan, zoom and XYZ orientation indicator.
+- Physical model rotation, axis mapping and uniform scale calibration.
+- Adjustable grid, wireframe, textures, transparency and custom viewer background.
+- 3D ruler with vertex, edge and grid snapping.
+- Independent component visibility and measurement inclusion.
+- Cross-sections along X, longitudinal profiles and measurement history.
+- Transfer measured section dimensions directly to the manual cross-section calculator.
+- CSV/JSON measurement exports and SVG/PNG view blueprints.
 
-Desenvolvido por Wilson Cecchi. A seção **Sobre e créditos** do Workbench registra a referência preliminar para os cálculos de Angle Locks e Compressor.
+### Tools
 
-[WKC.DEV](https://wkcdev.dev/)
+Tools can be used without importing a 3D model.
+
+| Tool | Purpose |
+| --- | --- |
+| Scale converter | Bidirectional conversion between real-world units, blocks, studs and virtual meters. |
+| Coordinate distance | Calculate straight-line distance and displacement between two 3D points. |
+| Triangle calculator | Solve SSS, SAS, ASA and right triangles. |
+| Manual cross-section | Generate polygons and elliptical sections with 3–128 faces; calculate edge lengths, headings and turns. |
+| Regular polygons | Calculate inscribed/circumscribed dimensions, edge lengths and ideal Angle Lock/Compressor geometry. |
+| Slope calculator | Calculate the inclination and length of a segment. |
+| Fuselage builder | Plan longitudinal stations and calculate panels connecting sections with matching face counts. |
+| Wing builder | Calculate span, chord, sweep, dihedral, twist and nominal thickness. |
+| Air intake builder | Calculate independent inner and outer contours, offsets and ring geometry. |
+| Engine, nozzle and transition builder | Calculate edges, diagonals, angles and non-planarity between polygonal sections. |
+| Calculation history | Save and revisit calculation results locally. |
+
+Interactive 3D construction previews support rotation, pan, zoom, orthographic views and color-coded start/end sections. Geometry parameters use an explicit **Apply** action, preserving the last valid result while inputs are being edited.
+
+## Getting started
+
+### Online
+
+Open [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) in a modern browser. No account or installation is required.
+
+### Offline
+
+1. Use **Download offline version** in the application, or obtain the current standalone HTML file from the repository or a release when available.
+2. Save the HTML file on your computer.
+3. Open it in your browser.
+
+The distributed application is contained in a single HTML file, with no mandatory external libraries, package installation or backend for calculations. Browser restrictions may affect persistent storage, clipboard access or other APIs when opened through `file://`.
+
+### Local development
+
+With the application HTML saved as `index.html` in the repository root:
+
+```bash
+git clone https://github.com/Wilson-Cecchi/Plane-Crazy-Workbench.git
+cd Plane-Crazy-Workbench
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000/>. Python is only used here to serve the static file; it is not an application dependency. If testing a newer beta that has not yet been committed, place that HTML in the repository as `index.html` first.
+
+### Basic workflow
+
+1. Open **Workspace** and import a reference model you have permission to use.
+2. Correct its orientation and select a known real-world dimension to calibrate the scale.
+3. Inspect the model, measure distances or select a cross-section.
+4. Send the measured dimensions to **Tools**, or enter dimensions manually.
+5. Set the desired face count and other parameters, then select **Apply**.
+6. Inspect the calculated parts, export measurements or save the project as JSON.
+
+For glTF models with separate resources, select the `.gltf`, `.bin` and texture files together. For OBJ, include the `.mtl` and associated textures when available. GLB is generally the simplest choice when its resources are embedded.
+
+## Coordinate system and scale
+
+| Axis | Meaning |
+| --- | --- |
+| X | Longitudinal / length |
+| Y | Lateral / width |
+| Z | Vertical / height |
+
+The origin of an oriented reference mesh is normalized to minimum X, centered Y and minimum Z. Geometry and construction measurements are primarily expressed in blocks; angles are in degrees and areas in square blocks.
+
+| Scale preset | Real meters per block |
+| --- | ---: |
+| Roblox / Plane Crazy reference | 0.70 |
+| WKC Custom | 0.75 |
+| Metric | 1.00 |
+| Custom | User-defined |
+
+The initial reference combines Roblox's documented conversion of **1 stud = 0.28 m** with an adjustable community estimate of **2.5 studs per Plane Crazy block**. The latter has not been officially or experimentally verified by this project.
+
+```text
+blocks = real_meters / real_meters_per_block
+studs = blocks × studs_per_block
+virtual_meters = studs × 0.28
+```
+
+The real-world representation scale is separate from the virtual stud conversion. Existing projects retain their saved scale. Decimal input accepts both commas and periods.
+
+Reference: [Roblox Creator Documentation — Units](https://create.roblox.com/docs/physics/units).
+
+## Privacy, security and storage
+
+The Workbench is a local-processing application. Its HTML does not intentionally upload imported models, textures, measurements, projects or preferences, and does not include its own analytics or telemetry. Online access still exposes normal HTTP request metadata to the hosting infrastructure. Downloading the offline HTML requests the application file from the same origin when online.
+
+| Storage | Contents |
+| --- | --- |
+| RAM / GPU memory | Current models, textures and calculations. |
+| LocalStorage | Preferences, UI state and measurement/calculation histories. |
+| IndexedDB | Saved projects, library metadata and optional session recovery. |
+| Local files | Exported projects, settings, CSV data, blueprints and offline HTML. |
+
+Settings include storage estimates, history retention (7, 30 or 90 days), a temporary session mode, history/recovery cleanup and deletion of application-managed local data. The default history retention is 30 days; manually saved projects do not expire automatically. Exported files are not deleted by these controls.
+
+Local data is **not encrypted by the Workbench**. Browser profiles, private browsing, storage quotas and eviction policies affect persistence. Deleting data in the application is not forensic erasure. Keep independent JSON backups of important projects.
+
+Input protections include file-size limits, structural and geometric validation, texture checks, project validation, worker-based model parsing with cancellation, CSV formula-injection mitigations and a restrictive Content Security Policy (CSP). These measures are not a guarantee of security; the beta has not completed exhaustive security testing.
+
+### Import and storage limits
+
+| Resource | Current limit |
+| --- | ---: |
+| Individual 3D import file | 100 MiB |
+| Combined import files | 200 MiB |
+| JSON project | 256 MiB |
+| Triangles | 1,000,000 |
+| Vertices | 3,000,000 |
+| Mesh groups | 512 |
+| Geometry data | 128 MiB |
+| Individual texture | 4096 × 4096 pixels |
+| Local project library | 250 MiB (estimated) |
+
+Aggregate texture limits and browser memory restrictions also apply. These limits are protective caps, not guaranteed performance targets.
+
+## Compatibility and known limitations
+
+- A modern desktop browser with JavaScript enabled is recommended. Hardware-accelerated WebGL 2 is preferable for larger models.
+- GLB/glTF materials are simplified; Draco, Meshopt and KTX2 compressed resources are not supported. OBJ/MTL support is basic; STL is geometry-only.
+- Imported measurements depend on model fidelity, orientation and calibration. Cross-section bounds include all components enabled for measurement.
+- Fuselage and transition calculations currently connect sections with matching face counts. Non-planar panels may require triangulation.
+- Wing geometry is theoretical and does not generate a full airfoil. Air intake dividers are visual references; the intake tool does not yet generate a complete longitudinal 3D duct.
+- Angle Locks and Compressor results are ideal geometry, not experimentally validated in-game part settings. No aerodynamic, engine or mechanism physics simulation is provided.
+- Full cross-browser, offline, GPU, IndexedDB, large-model and security stress testing is still pending.
+- Direct URL imports and user-selected filesystem directories are not implemented in this release.
+
+## Development and versioning
+
+The current standalone build uses HTML5, CSS, JavaScript, WebGL 2/GLSL, Canvas 2D, SVG, Web Workers, typed arrays and browser storage APIs. There is no mandatory server-side calculation service.
+
+The project follows [Semantic Versioning 2.0.0](https://semver.org/):
+
+- `MAJOR`: incompatible changes to the documented public contract.
+- `MINOR`: backward-compatible functionality.
+- `PATCH`: backward-compatible bug fixes.
+- `-beta.N` and `-rc.N`: pre-release builds.
+
+Project JSON schema versions are independent of application release numbers. The current project format is V4.
+
+**Important for contributors:** whenever the inline JavaScript changes, regenerate its SHA-256 CSP hash and verify that the browser executes the script with CSP enabled. Do not relax the policy to bypass a stale hash. Preserve local processing, offline distribution, bilingual UI and compatibility with saved projects.
+
+## Roadmap
+
+- Complete browser, GPU, offline, storage and security regression testing.
+- Benchmark large models and measure resource usage.
+- Expand construction geometry, blueprints and documentation.
+- Modularize development sources while retaining a standalone HTML distribution.
+- Research and validate advanced mechanisms in the game before implementing them.
+- Evaluate a native desktop edition only after the web application is mature and user feedback supports the decision.
+
+## Feedback and contributions
+
+Use [GitHub Issues](https://github.com/Wilson-Cecchi/Plane-Crazy-Workbench/issues) to report bugs or suggest features. Include the application version, browser and operating system, steps to reproduce, expected behavior and actual behavior. Share screenshots or minimal test models only if you have permission to disclose them.
+
+For security-sensitive issues, avoid posting exploit details or private project files publicly. Use a private reporting channel when available.
+
+## Credits and licensing
+
+Developed by **[WKC.DEV](https://wkcdev.dev/)** (Wilson Cecchi).
+
+- Roblox Creator Documentation — unit reference.
+- `namnam` — preliminary reference to an edge matching angle/compressor calculator; original attribution and link still require confirmation.
+
+This is an independent community tool and is not officially affiliated with Roblox Corporation or the developers of Plane Crazy.
+
+Only import models you have permission to use. Model assets retain their respective licenses. The project license is not asserted by this README; consult the repository's license, if present. Free access does not itself grant redistribution or modification rights.
+
+---
+
+## Português (Brasil)
+
+O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, converter escalas e planejar construções no Plane Crazy (Roblox). A aplicação é gratuita, não exige conta e processa os dados de construção localmente no navegador.
+
+**Acesse:** [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) · **Versão documentada:** `4.2.0-beta.14` (pré-lançamento).
+
+### Áreas da aplicação
+
+| Página | Finalidade |
+| --- | --- |
+| Início | Guia rápido e acesso às ferramentas. |
+| Área de trabalho | Importação GLB/glTF/OBJ/STL, orientação, calibração, régua 3D, cortes e perfil longitudinal. |
+| Ferramentas | Conversão de escala, distâncias, triângulos, polígonos, seções manuais, fuselagens, asas, entradas de ar, motores, bocais e transições. |
+| Mecanismos | Em desenvolvimento; depende de pesquisa e testes de física dentro do jogo. |
+| Projetos | Exportação e importação JSON, biblioteca local e recuperação opcional. |
+| Configurações | Idioma, tema, unidades, escala, precisão, privacidade e armazenamento. |
+
+### Como utilizar
+
+1. Abra o site ou baixe o HTML pelo botão de versão offline e abra-o no navegador.
+2. Na Área de trabalho, importe um modelo e calibre uma dimensão conhecida. Se não precisar de um modelo, acesse Ferramentas diretamente.
+3. Faça medições ou envie as dimensões de um corte para a calculadora manual.
+4. Edite os parâmetros e clique em **Aplicar** para atualizar o resultado. As visualizações 3D permitem girar, mover e aproximar a geometria.
+5. Exporte suas medidas, blueprints ou o projeto JSON.
+
+A aplicação foi projetada para desktops e notebooks. Não é necessário instalar o Python, Node.js ou qualquer outra dependência para utilizá-la. O servidor local descrito na seção de desenvolvimento é opcional.
+
+### Escalas e precisão
+
+O preset inicial utiliza 0,70 m reais por bloco, a partir de 0,28 m por stud e da referência comunitária ajustável de 2,5 studs por bloco. Essa última equivalência ainda precisa de validação. Também estão disponíveis os presets WKC (0,75 m), métrico (1 m) e personalizado. X representa comprimento, Y largura e Z altura. Os resultados geométricos não são garantias de comportamento físico no Plane Crazy.
+
+### Privacidade e segurança
+
+Modelos e cálculos são processados no dispositivo. Preferências e históricos utilizam LocalStorage; projetos e recuperação opcional utilizam IndexedDB. Não há telemetria própria no HTML, mas a hospedagem recebe os metadados HTTP normais. Os dados locais não são criptografados pela aplicação.
+
+Em Configurações, é possível consultar estimativas de armazenamento, definir a retenção dos históricos, ativar uma sessão temporária e limpar dados locais. Projetos salvos manualmente não são removidos por antiguidade. Arquivos exportados permanecem no disco; mantenha backups JSON independentes.
+
+### Estado do desenvolvimento
+
+A beta contém validação de entradas e arquivos, limites de recursos, proteções de exportação e CSP restritiva. Ainda requer testes completos de segurança, desempenho, compatibilidade offline, WebGL 2 e persistência. As ferramentas de mecanismos e a versão desktop permanecem adiadas. As limitações detalhadas e os limites de importação estão documentados nas seções em inglês acima.
+
+O projeto segue [SemVer 2.0.0](https://semver.org/lang/pt-BR/). Para sugestões ou erros, utilize as [Issues do GitHub](https://github.com/Wilson-Cecchi/Plane-Crazy-Workbench/issues).
+
+Desenvolvido por **WKC.DEV**. Projeto independente, sem afiliação oficial com Roblox ou Plane Crazy.
