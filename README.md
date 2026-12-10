@@ -4,12 +4,12 @@ A browser-based toolkit for planning, measuring and building precise structures 
 
 **[Open Workbench](https://workbench.wkcdev.dev/)** · [WKC.DEV](https://wkcdev.dev/) · [Português (Brasil)](#português-brasil)
 
-![Version](https://img.shields.io/badge/version-4.2.0--beta.14-E53935)
+![Version](https://img.shields.io/badge/version-4.2.0--beta.16-E53935)
 ![Platform](https://img.shields.io/badge/platform-Web-181818)
 ![Processing](https://img.shields.io/badge/processing-local-181818)
-![Status](https://img.shields.io/badge/status-public%20beta-929292)
+![Status](https://img.shields.io/badge/status-beta%20pre-release-929292)
 
-> **Development version — 4.2.0-beta.14.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
+> **Development version — 4.2.0-beta.16.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
 
 ## Overview
 
@@ -59,7 +59,23 @@ Tools can be used without importing a 3D model.
 | Engine, nozzle and transition builder | Calculate edges, diagonals, angles and non-planarity between polygonal sections. |
 | Calculation history | Save and revisit calculation results locally. |
 
-Interactive 3D construction previews support rotation, pan, zoom, orthographic views and color-coded start/end sections. Geometry parameters use an explicit **Apply** action, preserving the last valid result while inputs are being edited.
+Interactive 3D previews in the fuselage and engine/nozzle/transition tools support rotation, pan, zoom, orthographic views and a synchronized XYZ orientation indicator. Start sections are red, end sections are blue and connecting edges are gray. The selected-panel inspector uses the same color convention and a fitted geometric diagram; non-planar panels are projections, not exact flat templates.
+
+Geometry parameters use an explicit **Apply** action, preserving the last valid result while inputs are being edited. **Discard changes** restores the last applied values.
+
+### 3D navigation
+
+The Workspace and interactive construction previews share a front three-quarter starting orientation, with positive X pointing to the right, positive Y to the left and positive Z upward. This assumes that the imported reference model is correctly oriented (front at minimum X). Use the model orientation controls if necessary. Saved projects may restore their own camera position.
+
+| Control | Action |
+| --- | --- |
+| Left mouse drag | Orbit the model |
+| Right/middle mouse drag or Shift + drag | Pan |
+| Mouse wheel | Zoom |
+| 3D, Front, Rear, Side, Top, Bottom | Select a view while retaining zoom |
+| Fit | Reset the zoom and frame the current view |
+
+The orientation indicator rotates with the camera: X (red), Y (green), Z (blue). Section colors identify the longitudinal start/end, not the coordinate axes. Camera controls do not modify construction dimensions.
 
 ## Getting started
 
@@ -218,7 +234,7 @@ Only import models you have permission to use. Model assets retain their respect
 
 O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, converter escalas e planejar construções no Plane Crazy (Roblox). A aplicação é gratuita, não exige conta e processa os dados de construção localmente no navegador.
 
-**Acesse:** [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) · **Versão documentada:** `4.2.0-beta.14` (pré-lançamento).
+**Acesse:** [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) · **Versão documentada:** `4.2.0-beta.16` (pré-lançamento).
 
 ### Áreas da aplicação
 
@@ -236,10 +252,16 @@ O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, convert
 1. Abra o site ou baixe o HTML pelo botão de versão offline e abra-o no navegador.
 2. Na Área de trabalho, importe um modelo e calibre uma dimensão conhecida. Se não precisar de um modelo, acesse Ferramentas diretamente.
 3. Faça medições ou envie as dimensões de um corte para a calculadora manual.
-4. Edite os parâmetros e clique em **Aplicar** para atualizar o resultado. As visualizações 3D permitem girar, mover e aproximar a geometria.
+4. Edite os parâmetros e clique em **Aplicar** para atualizar o resultado. **Descartar alterações** restaura os últimos valores aplicados. As visualizações 3D permitem girar, mover e aproximar a geometria.
 5. Exporte suas medidas, blueprints ou o projeto JSON.
 
 A aplicação foi projetada para desktops e notebooks. Não é necessário instalar o Python, Node.js ou qualquer outra dependência para utilizá-la. O servidor local descrito na seção de desenvolvimento é opcional.
+
+### Navegação 3D
+
+A Área de trabalho e as prévias interativas de fuselagem, motores, bocais e transições iniciam em uma vista frontal de três quartos, com X positivo para a direita, Y positivo para a esquerda e Z positivo para cima. Essa orientação pressupõe que a frente do modelo esteja no X mínimo. Projetos salvos podem restaurar a própria câmera.
+
+Arraste com o botão esquerdo para girar, com o botão direito ou central (ou Shift + arraste) para mover e use a roda do mouse para aproximar. As vistas predefinidas preservam o zoom; **Enquadrar** restaura o enquadramento da vista selecionada. O indicador XYZ acompanha a câmera. Nas construções, vermelho identifica a seção inicial, azul a final e cinza as arestas de transição. As cores também identificam os lados nos esquemas dos painéis correspondentes. Painéis não coplanares são representados por projeções, não por moldes planos exatos.
 
 ### Escalas e precisão
 
