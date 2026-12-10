@@ -7,7 +7,7 @@ A browser-based toolkit for planning, measuring and building precise structures 
 ![Version](https://img.shields.io/badge/version-4.2.0--beta.16-E53935)
 ![Platform](https://img.shields.io/badge/platform-Web-181818)
 ![Processing](https://img.shields.io/badge/processing-local-181818)
-![Status](https://img.shields.io/badge/status-beta%20pre-release-929292)
+![Status](https://img.shields.io/badge/status-beta%20pre--release-929292)
 
 > **Development version — 4.2.0-beta.16.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
 
