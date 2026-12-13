@@ -30,6 +30,8 @@ The application is free to use, requires no account and processes construction d
 
 In **Projects**, use **Save project** to add a project to the local library. For an open library project, **Update project** saves to the same card. The library sits below the editor and lets you download a project's saved JSON directly from its card.
 
+To move your library to another browser or computer, choose **Download all as JSON**. Open that file with **Import library** on the destination device. Importing adds copies alongside existing projects.
+
 ### Workspace
 
 - Import local GLB, glTF, OBJ and STL models, including drag and drop.
@@ -40,7 +42,7 @@ In **Projects**, use **Save project** to add a project to the local library. For
 - 3D ruler with vertex, edge and grid snapping.
 - Independent component visibility and measurement inclusion.
 - Cross-sections along X, longitudinal profiles and measurement history.
-- Transfer measured section dimensions directly to the manual cross-section calculator.
+- Transfer measured section dimensions directly to Outlines and polygons.
 - CSV/JSON measurement exports and SVG/PNG view blueprints.
 
 ### Tools
@@ -52,14 +54,12 @@ Tools can be used without importing a 3D model.
 | Scale converter | Bidirectional conversion between real-world units, blocks, studs and virtual meters. |
 | Coordinate distance | Calculate straight-line distance and displacement between two 3D points. |
 | Triangle calculator | Solve SSS, SAS, ASA and right triangles. |
-| Manual cross-section | Generate polygons and elliptical sections with 3–128 faces; calculate edge lengths, headings and turns. |
-| Regular polygons | Calculate inscribed/circumscribed dimensions, edge lengths and ideal Angle Lock/Compressor geometry. |
+| Outlines and polygons | Set the width and height of a section or the diameter of a regular polygon with 3–128 faces. Inspect lengths, headings and turns in a shared diagram and face table. Regular polygons include geometric measurements for Angle Locks and the Compressor. |
 | Slope calculator | Calculate the inclination and length of a segment. |
 | Fuselage builder | Plan longitudinal stations and calculate panels connecting sections with matching face counts. |
-| Wing builder | Calculate span, chord, sweep, dihedral, twist and nominal thickness. |
-| Air intake builder | Calculate independent inner and outer contours, offsets and ring geometry. |
-| Engine, nozzle and transition builder | Calculate edges, diagonals, angles and non-planarity between polygonal sections. |
-| Calculation history | Save and revisit calculation results locally. |
+| Wing builder | Define the planform by tip chord or by leading and trailing edge sweep, then set dihedral and twist. Define vertical thickness by chord percentage, root and tip dimensions, or independent upper and lower slopes. Inspect the stations, rotate the 3D model and export one wing or a mirrored pair as OBJ in blocks. |
+| Air intakes and transitions | Define an inner opening and outer contour at both ends of a transition. Adjust the length, inner offsets and the rotation of each end, compare opening and ring areas, and inspect both walls in 3D. Air intake mode provides a single-section view. Both views offer a block grid and CSV and SVG exports. |
+| Calculation history | Save calculator and construction results locally, search by name or value, filter by tool, and copy dated records. Construction records include a summary and table rows. Export CSV for full tables when a record reaches its size limit. |
 
 Interactive 3D previews in the fuselage and engine/nozzle/transition tools support rotation, pan, zoom, orthographic views and a synchronized XYZ orientation indicator. Start sections are red, end sections are blue and connecting edges are gray. The selected-panel inspector uses the same color convention and a fitted geometric diagram; non-planar panels are projections, not exact flat templates.
 
@@ -73,7 +73,7 @@ The Workspace and interactive construction previews share a front three-quarter 
 | --- | --- |
 | Left mouse drag | Orbit the model |
 | Right/middle mouse drag or Shift + drag | Pan |
-| Mouse wheel | Zoom |
+| Mouse wheel | Zoom. Set the sensitivity in the 3D controls or display preferences. |
 | 3D, Front, Rear, Side, Top, Bottom | Select a view while retaining zoom |
 | Fit | Reset the zoom and frame the current view |
 
@@ -158,7 +158,7 @@ The Workbench is a local-processing application. Its HTML does not intentionally
 
 Settings include storage estimates, history retention (7, 30 or 90 days), a temporary session mode, history/recovery cleanup and deletion of application-managed local data. The default history retention is 30 days; manually saved projects do not expire automatically. Exported files are not deleted by these controls.
 
-Local data is **not encrypted by the Workbench**. Browser profiles, private browsing, storage quotas and eviction policies affect persistence. Deleting data in the application is not forensic erasure. Keep independent JSON backups of important projects.
+Local data is **not encrypted by the Workbench**. Browser profiles, private browsing, storage quotas and eviction policies affect persistence. Deleting data in the application is not forensic erasure. Use **Export JSON** to keep a backup outside browser storage. If site data is cleared, **Import JSON** can restore the saved project on this device or another one.
 
 Input protections include file-size limits, structural and geometric validation, texture checks, project validation, worker-based model parsing with cancellation, CSV formula-injection mitigations and a restrictive Content Security Policy (CSP). These measures are not a guarantee of security; the beta has not completed exhaustive security testing.
 
@@ -244,12 +244,14 @@ O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, convert
 | --- | --- |
 | Início | Guia rápido e acesso às ferramentas. |
 | Área de trabalho | Importação GLB/glTF/OBJ/STL, orientação, calibração, régua 3D, cortes e perfil longitudinal. |
-| Ferramentas | Conversão de escala, distâncias, triângulos, polígonos, seções manuais, fuselagens, asas, entradas de ar, motores, bocais e transições. |
+| Ferramentas | Conversão de escala, distâncias, triângulos, contornos e polígonos, fuselagens, asas, entradas de ar e transições. |
 | Mecanismos | Em desenvolvimento; depende de pesquisa e testes de física dentro do jogo. |
 | Projetos | Exportação e importação JSON, biblioteca local e recuperação opcional. |
 | Configurações | Idioma, tema, unidades, escala, precisão, privacidade e armazenamento. |
 
 Em **Projetos**, use **Salvar projeto** para adicionar à biblioteca local. Ao abrir um projeto da biblioteca, **Atualizar projeto** grava no mesmo card. A biblioteca fica abaixo do editor e permite baixar o JSON salvo de cada projeto pelo próprio card.
+
+Para levar a biblioteca a outro navegador ou computador, use **Baixar todos em JSON**. No destino, selecione esse arquivo em **Importar biblioteca**. A importação adiciona cópias aos projetos que já estão na biblioteca.
 
 ### Como utilizar
 
@@ -275,7 +277,7 @@ O preset inicial utiliza 0,70 m reais por bloco, a partir de 0,28 m por stud e d
 
 Modelos e cálculos são processados no dispositivo. Preferências e históricos utilizam LocalStorage; projetos e recuperação opcional utilizam IndexedDB. Não há telemetria própria no HTML, mas a hospedagem recebe os metadados HTTP normais. Os dados locais não são criptografados pela aplicação.
 
-Em Configurações, é possível consultar estimativas de armazenamento, definir a retenção dos históricos, ativar uma sessão temporária e limpar dados locais. Projetos salvos manualmente não são removidos por antiguidade. Arquivos exportados permanecem no disco; mantenha backups JSON independentes.
+Em Configurações, é possível consultar estimativas de armazenamento, definir a retenção dos históricos, ativar uma sessão temporária e limpar dados locais. Projetos salvos manualmente não são removidos por antiguidade. Use **Exportar JSON** para guardar um backup fora do armazenamento do navegador. Se os dados do site forem apagados, use **Importar JSON** para restaurar o projeto neste ou em outro dispositivo.
 
 ### Estado do desenvolvimento
 
