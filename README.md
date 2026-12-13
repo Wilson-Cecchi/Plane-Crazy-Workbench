@@ -9,7 +9,7 @@ A browser-based toolkit for planning, measuring and building precise structures 
 ![Processing](https://img.shields.io/badge/processing-local-181818)
 ![Status](https://img.shields.io/badge/status-beta%20pre--release-929292)
 
-> **Development version — 4.2.0-beta.17.** The hosted website may be running a different release. Check the version displayed in the application. Back up important projects before updating.
+> **Pre-release — 4.2.0-beta.17.** Check the version displayed in the hosted application. Back up important projects before updating.
 
 ## Overview
 
@@ -53,7 +53,7 @@ Tools can be used without importing a 3D model.
 | --- | --- |
 | Scale converter | Bidirectional conversion between real-world units, blocks, studs and virtual meters. |
 | Coordinate distance | Calculate straight-line distance and displacement between two 3D points. |
-| Triangle calculator | Solve SSS, SAS, ASA and right triangles. |
+| Triangle calculator | Solve SSS, SAS, ASA and right triangles. Lay out the diagonal as a staircase of wedges up to one block wide and one block high. |
 | Outlines and polygons | Set the width and height of a section or the diameter of a regular polygon with 3–128 faces. Inspect lengths, headings and turns in a shared diagram and face table. Regular polygons include geometric measurements for Angle Locks and the Compressor. |
 | Slope calculator | Calculate the inclination and length of a segment. |
 | Fuselage builder | Plan longitudinal stations and calculate panels connecting sections with matching face counts. |
@@ -87,7 +87,7 @@ Open [workbench.wkcdev.dev](https://workbench.wkcdev.dev/) in a modern browser. 
 
 ### Offline
 
-1. Use **Download offline version** in the application, or obtain the current standalone HTML file from the repository or a release when available.
+1. Use **Download offline version** in the application, or get the standalone HTML from [GitHub Releases](https://github.com/Wilson-Cecchi/Plane-Crazy-Workbench/releases).
 2. Save the HTML file on your computer.
 3. Open it in your browser.
 
@@ -252,6 +252,8 @@ O **Plane Crazy Workbench** é uma ferramenta Web para medir modelos 3D, convert
 Em **Projetos**, use **Salvar projeto** para adicionar à biblioteca local. Ao abrir um projeto da biblioteca, **Atualizar projeto** grava no mesmo card. A biblioteca fica abaixo do editor e permite baixar o JSON salvo de cada projeto pelo próprio card.
 
 Para levar a biblioteca a outro navegador ou computador, use **Baixar todos em JSON**. No destino, selecione esse arquivo em **Importar biblioteca**. A importação adiciona cópias aos projetos que já estão na biblioteca.
+
+Em **Triângulos**, a opção **Divisão em degraus** mostra como montar a diagonal de um triângulo retângulo com cunhas de até 1 bloco de largura e de altura. A tabela indica a posição e as medidas de cada cunha.
 
 ### Como utilizar
 
