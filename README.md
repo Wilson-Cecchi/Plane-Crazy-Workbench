@@ -39,6 +39,7 @@ To move your library to another browser or computer, choose **Download all as JS
 - Orthographic views, orbit camera, pan, zoom and XYZ orientation indicator.
 - Physical model rotation, axis mapping and uniform scale calibration.
 - Adjustable grid, wireframe, textures, transparency and custom viewer background.
+- Eyedropper for sampling a model's material or texture with copyable RGB and HEX codes.
 - 3D ruler with vertex, edge and grid snapping.
 - Independent component visibility and measurement inclusion.
 - Cross-sections along X, longitudinal profiles and measurement history.
@@ -254,6 +255,8 @@ Em **Projetos**, use **Salvar projeto** para adicionar à biblioteca local. Ao a
 Para levar a biblioteca a outro navegador ou computador, use **Baixar todos em JSON**. No destino, selecione esse arquivo em **Importar biblioteca**. A importação adiciona cópias aos projetos que já estão na biblioteca.
 
 Em **Triângulos**, a opção **Divisão em degraus** mostra como montar a diagonal de um triângulo retângulo com cunhas de até 1 bloco de largura e de altura. A tabela indica a posição e as medidas de cada cunha.
+
+Na **Área de trabalho**, ative o **Conta-gotas** e selecione um ponto do modelo para ver a cor do material ou da textura. Clique no código RGB ou HEX para copiar.
 
 ### Como utilizar
 
