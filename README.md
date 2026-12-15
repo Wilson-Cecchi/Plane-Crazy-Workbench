@@ -59,7 +59,7 @@ Tools can be used without importing a 3D model.
 | Slope calculator | Calculate the inclination and length of a segment. |
 | Fuselage builder | Plan longitudinal stations and calculate panels connecting sections with matching face counts. |
 | Wing builder | Define the planform by tip chord or by leading and trailing edge sweep, then set dihedral and twist. Define vertical thickness by chord percentage, root and tip dimensions, or independent upper and lower slopes. Inspect the stations, rotate the 3D model and export one wing or a mirrored pair as OBJ in blocks. |
-| Air intakes and transitions | Define an inner opening and outer contour at both ends of a transition. Adjust the length, inner offsets and the rotation of each end, compare opening and ring areas, and inspect both walls in 3D. Air intake mode provides a single-section view. Both views offer a block grid and CSV and SVG exports. |
+| Air intakes and transitions | Define an inner opening and outer contour at both ends of a transition. Adjust the length, inner offsets and the rotation of each end, compare opening and ring areas, and inspect both walls in 3D. Air intake mode provides a single-section view. Both modes show the distance from each contour center to the midpoint of the selected edge and offer a block grid and CSV and SVG exports. |
 | Calculation history | Save calculator and construction results locally, search by name or value, filter by tool, and copy dated records. Construction records include a summary and table rows. Export CSV for full tables when a record reaches its size limit. |
 
 Interactive 3D previews in the fuselage and engine/nozzle/transition tools support rotation, pan, zoom, orthographic views and a synchronized XYZ orientation indicator. Start sections are red, end sections are blue and connecting edges are gray. The selected-panel inspector uses the same color convention and a fitted geometric diagram; non-planar panels are projections, not exact flat templates.
@@ -257,6 +257,8 @@ Para levar a biblioteca a outro navegador ou computador, use **Baixar todos em J
 Em **Triângulos**, a opção **Divisão em degraus** mostra como montar a diagonal de um triângulo retângulo com cunhas de até 1 bloco de largura e de altura. A tabela indica a posição e as medidas de cada cunha.
 
 Na **Área de trabalho**, ative o **Conta-gotas** e selecione um ponto do modelo para ver a cor do material ou da textura. Clique no código RGB ou HEX para copiar.
+
+Em **Entradas de ar e transições**, selecione uma face para ver o raio em blocos, do centro de cada contorno até o meio da face. A abertura interna usa seu próprio centro quando está deslocada.
 
 ### Como utilizar
 
